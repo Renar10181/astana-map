@@ -1,162 +1,68 @@
 [
  {
-  "confidence": 0.6965324282646179,
-  "socials": [
-   "https://www.facebook.com/278265819477751"
-  ],
-  "phones": [
-   "+77172496352"
-  ],
-  "brand": {
-   "wikidata": null,
-   "names": {
-    "primary": null,
-    "common": null,
-    "rules": null
-   }
-  },
-  "addresses": [
-   {
-    "freeform": "Карагандинская трасса",
-    "locality": null,
-    "postcode": "",
-    "region": null,
-    "country": "KZ"
-   }
-  ],
-  "names": {
-   "primary": "Причал",
-   "common": null,
-   "rules": null
-  },
-  "sources": [
-   {
-    "property": "",
-    "dataset": "meta",
-    "license": "CDLA-Permissive-2.0",
-    "record_id": "278265819477751",
-    "update_time": "2026-10-12T00:00:00.000Z",
-    "confidence": 0.6965324282646179,
-    "between": null,
-    "provider": "meta",
-    "resource": "meta",
-    "version": "2026-10-12"
-   },
-   {
-    "property": "/properties/confidence",
-    "dataset": "Overture",
-    "license": "CDLA-Permissive-2.0",
-    "record_id": null,
-    "update_time": "2026-10-15T18:00:21Z",
-    "confidence": null,
-    "between": null,
-    "provider": "overture",
-    "resource": "confidence_calculation",
-    "version": "2026-10-15"
-   }
-  ],
-  "basic_category": "campground",
-  "taxonomy": {
-   "primary": "campground",
-   "hierarchy": [
-    "lodging",
-    "campground"
-   ],
-   "alternates": null
-  },
-  "version": 10
- },
- {
-  "confidence": 0.8,
-  "brand": {
-   "wikidata": "Q24933714",
-   "names": {
-    "primary": "Wildberries",
-    "common": null,
-    "rules": [
-     {
-      "variant": "language",
-      "language": "en",
-      "perspectives": null,
-      "value": "Wildberries",
-      "between": null,
-      "side": null
-     }
-    ]
-   }
-  },
-  "addresses": [
-   {
-    "freeform": "село Жибек Жолы, Улица А. Ермековой 10а",
-    "locality": null,
-    "postcode": null,
-    "region": "Astana Qalasy",
-    "country": "KZ"
-   }
-  ],
-  "names": {
-   "primary": "Wildberries",
-   "common": null,
-   "rules": [
-    {
-     "variant": "language",
-     "language": "en",
-     "perspectives": null,
-     "value": "Wildberries",
-     "between": null,
-     "side": null
-    }
-   ]
-  },
-  "sources": [
-   {
-    "property": "",
-    "dataset": "AllThePlaces",
-    "license": "CC0-1.0",
-    "record_id": "8EKx0uxbxlYWtP64ndUulSyyHx8=",
-    "update_time": "2026-10-10T08:17:35.000Z",
-    "confidence": 0.8,
-    "between": null,
-    "provider": "alltheplaces",
-    "resource": "alltheplaces",
-    "version": "2026-10-10"
-   },
-   {
-    "property": "/properties/confidence",
-    "dataset": "Overture",
-    "license": "CDLA-Permissive-2.0",
-    "record_id": null,
-    "update_time": "2026-10-15T18:00:21Z",
-    "confidence": null,
-    "between": null,
-    "provider": "overture",
-    "resource": "confidence_calculation",
-    "version": "2026-10-15"
-   }
-  ],
-  "basic_category": "shopping",
-  "taxonomy": {
-   "primary": "shopping",
-   "hierarchy": [
-    "shopping"
-   ],
-   "alternates": null
-  },
-  "version": 4
- },
- {
-  "confidence": 0.874173104763031,
+  "confidence": 0.77,
   "websites": [
-   "https://astanaresort.kz/"
-  ],
-  "emails": [
-   "astanaresort@gmail.com"
-  ],
-  "socials": [
-   "https://www.facebook.com/789914594547132"
+   "https://im.kz"
   ],
   "phones": [
-   "+77777770969"
+   "+77172643875"
+  ],
+  "addresses": [
+   {
+    "freeform": "ш. Ондирис, 96",
+    "locality": "Астана",
+    "postcode": null,
+    "region": null,
+    "country": "KZ"
+   }
+  ],
+  "names": {
+   "primary": "I’m",
+   "common": null,
+   "rules": null
+  },
+  "sources": [
+   {
+    "property": "",
+    "dataset": "Foursquare",
+    "license": "Apache-2.0",
+    "record_id": "6461641cd920d31e60a78a26",
+    "update_time": "2026-03-05T00:00:00.000",
+    "confidence": 0.77,
+    "between": null,
+    "provider": "foursquare",
+    "resource": "foursquare",
+    "version": "2026-04-14"
+   },
+   {
+    "property": "/properties/confidence",
+    "dataset": "Overture",
+    "license": "CDLA-Permissive-2.0",
+    "record_id": null,
+    "update_time": "2026-11-11T15:48:27Z",
+    "confidence": null,
+    "between": null,
+    "provider": "overture",
+    "resource": "confidence_calculation",
+    "version": "2026-11-11"
+   }
+  ],
+  "basic_category": "fast_food_restaurant",
+  "taxonomy": {
+   "primary": "fast_food_restaurant",
+   "hierarchy": [
+    "food_and_drink",
+    "casual_eatery",
+    "fast_food_restaurant"
+   ],
+   "alternates": null
+  },
+  "version": 6
+ },
+ {
+  "confidence": 0.5571649074554443,
+  "socials": [
+   "https://www.facebook.com/293385660826382"
   ],
   "brand": {
    "wikidata": null,
@@ -168,15 +74,15 @@
   },
   "addresses": [
    {
-    "freeform": "Қыз Жібек көшесі 63/3",
-    "locality": "Астана",
-    "postcode": "010000",
+    "freeform": null,
+    "locality": "Tselinograd",
+    "postcode": null,
     "region": null,
     "country": "KZ"
    }
   ],
   "names": {
-   "primary": "Зона отдыха \"Astana Resort\"",
+   "primary": "Боровой",
    "common": null,
    "rules": null
   },
@@ -185,9 +91,9 @@
     "property": "",
     "dataset": "meta",
     "license": "CDLA-Permissive-2.0",
-    "record_id": "789914594547132",
+    "record_id": "293385660826382",
     "update_time": "2026-10-12T00:00:00.000Z",
-    "confidence": 0.874173104763031,
+    "confidence": 0.5571649074554443,
     "between": null,
     "provider": "meta",
     "resource": "meta",
@@ -198,23 +104,94 @@
     "dataset": "Overture",
     "license": "CDLA-Permissive-2.0",
     "record_id": null,
-    "update_time": "2026-10-15T18:00:21Z",
+    "update_time": "2026-11-11T15:48:27Z",
     "confidence": null,
     "between": null,
     "provider": "overture",
     "resource": "confidence_calculation",
-    "version": "2026-10-15"
+    "version": "2026-11-11"
    }
   ],
-  "basic_category": "hotel",
+  "basic_category": "historic_site",
   "taxonomy": {
-   "primary": "hotel",
+   "primary": "historic_site",
    "hierarchy": [
-    "lodging",
-    "hotel"
+    "cultural_and_historic",
+    "historic_site"
    ],
    "alternates": null
   },
-  "version": 2
+  "version": 1
+ },
+ {
+  "confidence": 0.6440691947937012,
+  "websites": [
+   "http://sauna-delfin.kz/"
+  ],
+  "socials": [
+   "https://www.facebook.com/1642183239380161"
+  ],
+  "phones": [
+   "+77018882227"
+  ],
+  "brand": {
+   "wikidata": null,
+   "names": {
+    "primary": null,
+    "common": null,
+    "rules": null
+   }
+  },
+  "addresses": [
+   {
+    "freeform": "Бауыржан Момышұлы даңғылы 28а",
+    "locality": "Астана",
+    "postcode": "010008",
+    "region": null,
+    "country": "KZ"
+   }
+  ],
+  "names": {
+   "primary": "Сауна Дельфин",
+   "common": null,
+   "rules": null
+  },
+  "sources": [
+   {
+    "property": "",
+    "dataset": "meta",
+    "license": "CDLA-Permissive-2.0",
+    "record_id": "1642183239380161",
+    "update_time": "2026-11-02T00:00:00.000Z",
+    "confidence": 0.6440691947937012,
+    "between": null,
+    "provider": "meta",
+    "resource": "meta",
+    "version": "2026-11-02"
+   },
+   {
+    "property": "/properties/confidence",
+    "dataset": "Overture",
+    "license": "CDLA-Permissive-2.0",
+    "record_id": null,
+    "update_time": "2026-11-11T15:48:27Z",
+    "confidence": null,
+    "between": null,
+    "provider": "overture",
+    "resource": "confidence_calculation",
+    "version": "2026-11-11"
+   }
+  ],
+  "basic_category": "sport_or_fitness_facility",
+  "taxonomy": {
+   "primary": "pool_billiards",
+   "hierarchy": [
+    "sports_and_recreation",
+    "sport_or_fitness_facility",
+    "pool_billiards"
+   ],
+   "alternates": null
+  },
+  "version": 8
  }
 ]
