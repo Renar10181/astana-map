@@ -612,7 +612,7 @@ body.night .nav .btn{background:#1d2731;border:0}
       <p>«Поехали» — навигатор по GPS с голосом. «Демо» — посмотреть маршрут заранее. Время в пути без учёта пробок.</p>
     </details>
     <p class="set-credits">Данные: © участники OpenStreetMap, OpenFreeMap, OSRM, Photon, снимки © Esri. Заведения: Overture Maps Foundation (Meta, Microsoft, PinMeTo — CDLA-Permissive-2.0; Foursquare — Apache-2.0; AllThePlaces — CC0). Погода — Open-Meteo.</p>
-    <p class="set-ver">Версия 2.26.0</p>
+    <p class="set-ver">Версия 2.27.0</p>
   </div>
 </div>
 
@@ -1240,7 +1240,7 @@ body.night .nav .btn{background:#1d2731;border:0}
 
   $('#play').onclick = () => driving ? stopDrive() : startNav(true);
   $('#go').onclick = () => driving ? stopDrive() : startNav(false);
-  $('#navStop').onclick = stopDrive;
+  $('#navStop').onclick = () => stopDrive();   // вызываем последнюю версию (со всеми доработками)
   $('#navMute').onclick = () => { muted = !muted; $('#navMute').textContent = muted ? '🔇' : '🔊'; if (muted) speechSynthesis?.cancel(); };
   $('#navMore').onclick = () => { const box = $('#navMoreBox'); box.hidden = !box.hidden; $('#navMore').setAttribute('aria-expanded', !box.hidden); if (follow && nav.shown) camTo(nav.shown, nav.heading, 400); };
   $('#navCenter').onclick = () => { follow = true; $('#navCenter').hidden = true; if (nav.shown) camTo(nav.shown, nav.heading, 600); };
@@ -4840,6 +4840,14 @@ body.night .nav .btn{background:#1d2731;border:0}
 
   // ---------- 1.8: интерфейс на казахском ----------
   const KK = {
+    'Мини-окно на этом телефоне не поддерживается. Поездка всё равно сохранится — вернитесь в QMaps и нажмите «Продолжить».':'Бұл телефонда шағын терезе жоқ. Сапар бәрібір сақталады — QMaps-ке оралып, «Жалғастыру» түймесін басыңыз.',
+    'Мини-окно открыто — можно переключиться в другое приложение':'Шағын терезе ашылды — басқа қосымшаға ауыса беруге болады',
+    'Не получилось открыть мини-окно. Поездка сохранится — вернитесь в QMaps и нажмите «Продолжить».':'Шағын терезе ашылмады. Сапар сақталады — QMaps-ке оралып, «Жалғастыру» түймесін басыңыз.',
+    'Продолжить поездку?':'Сапарды жалғастырамыз ба?',
+    '▶ Продолжить':'▶ Жалғастыру',
+    'Не нужно':'Керек емес',
+    'Окно':'Терезе',
+    'Мини-окно поверх других приложений':'Басқа қосымшалардың үстіндегі шағын терезе',
     'Бесплатно и навсегда. Карточку увидят все, кто ищет в «QMaps». Точка — там, где вы открыли форму; её можно поправить, открыв форму в другом месте.':'Тегін және мәңгі. Карточкаңызды QMaps-те іздейтіндердің бәрі көреді. Нүкте — форманы ашқан жеріңіз; оны басқа жерде форманы ашып түзетуге болады.',
     '📦 «Старт»: выше в поиске + объявление — 14 900 ₸/мес (обычно 19 900)':'📦 «Старт»: іздеуде жоғары + хабарландыру — 14 900 ₸/ай (әдетте 19 900)',
     '📦 «Бизнес»: Старт + логотип на карте и в навигаторе — 29 900 ₸/мес (обычно 39 900)':'📦 «Бизнес»: Старт + картада және навигаторда логотип — 29 900 ₸/ай (әдетте 39 900)',
@@ -5764,6 +5772,14 @@ body.night .nav .btn{background:#1d2731;border:0}
   // ---------- 2.4: English — интерфейс, Барыс и голос для иностранных гостей Астаны ----------
   function enMode(){ return uiLang === 'en'; }
   const EN = {
+    'Мини-окно на этом телефоне не поддерживается. Поездка всё равно сохранится — вернитесь в QMaps и нажмите «Продолжить».':'This phone does not support the mini window. Your trip is still saved — come back to QMaps and tap «Continue».',
+    'Мини-окно открыто — можно переключиться в другое приложение':'Mini window is open — you can switch to another app',
+    'Не получилось открыть мини-окно. Поездка сохранится — вернитесь в QMaps и нажмите «Продолжить».':'Could not open the mini window. Your trip is saved — come back to QMaps and tap «Continue».',
+    'Продолжить поездку?':'Continue your trip?',
+    '▶ Продолжить':'▶ Continue',
+    'Не нужно':'No thanks',
+    'Окно':'Window',
+    'Мини-окно поверх других приложений':'Mini window over other apps',
     'Бесплатно и навсегда. Карточку увидят все, кто ищет в «QMaps». Точка — там, где вы открыли форму; её можно поправить, открыв форму в другом месте.':'Free, forever. Everyone who searches in QMaps will see your card. The pin is where you opened the form; to move it, open the form in another place.',
     '📦 «Старт»: выше в поиске + объявление — 14 900 ₸/мес (обычно 19 900)':'📦 «Start»: higher in search + ad — 14,900 ₸/mo (usually 19,900)',
     '📦 «Бизнес»: Старт + логотип на карте и в навигаторе — 29 900 ₸/мес (обычно 39 900)':'📦 «Business»: Start + logo on the map and in navigation — 29,900 ₸/mo (usually 39,900)',
@@ -8208,6 +8224,102 @@ body.night .nav .btn{background:#1d2731;border:0}
     }
     return handleCmd224.apply(this, arguments);
   };
+
+  // =====================================================================
+  // ---------- 2.27.0: поездка не теряется при сворачивании + мини-окно поверх других приложений ----------
+  // Телефон может выгрузить сайт из памяти, пока открыт мессенджер. Запоминаем поездку и предлагаем продолжить в одно касание.
+  const TRIP_KEY = 'activeTrip', TRIP_TTL = 4 * 3600e3;
+  const tripSave = () => { if (driving && !demo && state.to) store.set(TRIP_KEY, { to:{ lng:state.to.lng, lat:state.to.lat, name:state.to.name || '' },
+    stops:(state.stops || []).map(s => ({ lng:s.lng, lat:s.lat, name:s.name || '' })), mode:state.mode, t:Date.now() }); };
+  const startNavTrip0 = startNav;
+  startNav = async function(isDemo){ const r = await startNavTrip0.apply(this, arguments); tripSave(); return r; };
+  const stopDriveTrip0 = stopDrive;
+  stopDrive = function(){ const was = driving && !demo; const r = stopDriveTrip0.apply(this, arguments); if (was) store.set(TRIP_KEY, null); pipClose(); return r; };
+  setInterval(tripSave, 15000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) tripSave(); });
+  addEventListener('pagehide', tripSave);
+
+  document.head.insertAdjacentHTML('beforeend', `<style>
+  .resume-trip{position:fixed;z-index:7;left:50%;transform:translateX(-50%);top:calc(120px + env(safe-area-inset-top,0px));width:min(440px,calc(100vw - 24px));
+    background:var(--card,#fff);color:var(--fg,#0B2540);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:14px 16px;font-size:16px;line-height:1.35}
+  .resume-trip b{display:block;font-size:17px;margin-bottom:2px}
+  .resume-trip .rt-to{color:var(--muted,#5b6270);font-size:15px;margin-bottom:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .resume-trip .rt-btns{display:flex;gap:8px}
+  .resume-trip .rt-btns .btn{flex:1;height:48px;font-size:16px;border-radius:12px}
+  @media (min-width:701px){.resume-trip{left:auto;right:96px;transform:none;top:24px}}
+  .pip-btn{font-size:20px}
+  .nav-btns:has(#navPip){grid-template-columns:repeat(5,1fr) 1.3fr}
+  </style>`);
+
+  function resumeOffer(){
+    const t = store.get(TRIP_KEY, null);
+    if (!t || !t.to || Date.now() - t.t > TRIP_TTL || driving){ if (t && Date.now() - t.t > TRIP_TTL) store.set(TRIP_KEY, null); return; }
+    if (/^#(r|t|p|fr)=/.test(location.hash)) return;
+    const box = document.createElement('div'); box.className = 'resume-trip'; box.setAttribute('role', 'dialog');
+    box.innerHTML = '<b>Продолжить поездку?</b><div class="rt-to"></div><div class="rt-btns"><button class="btn primary" data-rt="go">▶ Продолжить</button><button class="btn" data-rt="no">Не нужно</button></div>';
+    box.querySelector('.rt-to').textContent = '🏁 ' + (t.to.name || 'Точка Б');
+    document.body.appendChild(box);
+    box.querySelector('[data-rt="no"]').onclick = () => { store.set(TRIP_KEY, null); box.remove(); };
+    box.querySelector('[data-rt="go"]').onclick = async () => {
+      box.remove();
+      state.mode = t.mode || 'car';
+      document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === state.mode));
+      state.stops = (t.stops || []).slice(0, MAX_STOPS); renderStops();
+      await setPoint('to', { ...t.to }, true);
+      startNav(false);
+    };
+  }
+  setTimeout(resumeOffer, 3000);
+
+  // Мини-окно (как у YouTube): стрелка, расстояние, улица и время прибытия поверх других приложений
+  let pipV = null, pipC = null, pipTimer = 0;
+  const pipOk = () => !!(document.pictureInPictureEnabled && HTMLCanvasElement.prototype.captureStream);
+  function pipDraw(){
+    if (!pipC) return;
+    const g = pipC.getContext('2d'), W = pipC.width, H = pipC.height;
+    g.fillStyle = '#0B2540'; g.fillRect(0, 0, W, H);
+    const txt = id => ($('#' + id)?.textContent || '').trim();
+    g.fillStyle = '#00AFCA'; g.beginPath(); g.arc(90, 105, 70, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '800 84px Inter, system-ui, sans-serif'; g.fillText(txt('ntArrow') || '↑', 90, 110);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.font = '800 60px Inter, system-ui, sans-serif'; g.fillText(txt('ntDist') || '—', 185, 100);
+    g.font = '600 30px Inter, system-ui, sans-serif'; g.fillStyle = '#E9FBFF';
+    let st = txt('ntStreet'); while (st.length > 3 && g.measureText(st).width > W - 200) st = st.slice(0, -2) + '…';
+    g.fillText(st, 185, 150);
+    g.fillStyle = '#FEC50C'; g.fillRect(0, H - 70, W, 70);
+    g.fillStyle = '#0B2540'; g.font = '700 30px Inter, system-ui, sans-serif';
+    g.fillText(txt('navLeft'), 24, H - 24);
+    g.textAlign = 'right'; g.fillText((txt('navSpeed') || '0') + ' км/ч', W - 24, H - 24);
+  }
+  async function pipOpen(){
+    if (!pipOk()) return toast('Мини-окно на этом телефоне не поддерживается. Поездка всё равно сохранится — вернитесь в QMaps и нажмите «Продолжить».');
+    try{
+      if (document.pictureInPictureElement){ await document.exitPictureInPicture(); return; }
+      if (!pipC){ pipC = document.createElement('canvas'); pipC.width = 640; pipC.height = 260; }
+      if (!pipV){
+        pipV = document.createElement('video'); pipV.muted = true; pipV.playsInline = true; pipV.setAttribute('playsinline', '');
+        pipV.style.cssText = 'position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;bottom:0';
+        document.body.appendChild(pipV);
+        pipV.addEventListener('leavepictureinpicture', () => { clearInterval(pipTimer); pipTimer = 0; });
+      }
+      pipDraw();
+      pipV.srcObject = pipC.captureStream(5);
+      await pipV.play();
+      await pipV.requestPictureInPicture();
+      clearInterval(pipTimer); pipTimer = setInterval(pipDraw, 1000);
+      toast('Мини-окно открыто — можно переключиться в другое приложение');
+    }catch(e){ toast('Не получилось открыть мини-окно. Поездка сохранится — вернитесь в QMaps и нажмите «Продолжить».'); }
+  }
+  function pipClose(){ clearInterval(pipTimer); pipTimer = 0; if (pipV && document.pictureInPictureElement === pipV) document.exitPictureInPicture().catch(() => {}); }
+  {
+    const mute = $('#navMute');
+    if (mute && pipOk()){
+      const b = document.createElement('button'); b.className = 'btn pip-btn'; b.id = 'navPip';
+      b.setAttribute('data-l', 'Окно'); b.setAttribute('aria-label', 'Мини-окно поверх других приложений'); b.textContent = '🗗';
+      b.onclick = pipOpen; mute.after(b);
+    }
+  }
 
   // ---------- Настройки ----------
   function openSettings(){
